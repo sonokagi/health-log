@@ -83,17 +83,23 @@ function renderRecords() {
     card.type = 'button';
     card.className = 'panel record-card';
     card.addEventListener('click', () => editRecord(record));
+    const summary = document.createElement('span');
+    summary.className = 'record-summary';
+    const [date, clock] = record.recordedAt.split('T');
+    const [, month, day] = date.split('-');
+    const weekday = '日月火水木金土'[new Date(date).getUTCDay()];
     const time = document.createElement('time');
     time.dateTime = record.recordedAt;
-    time.textContent = record.recordedAt.replaceAll('-', '/').replace('T', ' ');
-    card.append(time);
+    time.textContent = `${Number(month)}/${Number(day)}（${weekday}） ${clock}`;
+    summary.append(time);
 
     if (record.temperature !== '') {
       const reading = document.createElement('span');
       reading.className = 'reading';
-      reading.textContent = `${record.temperature} ℃`;
-      card.append(reading);
+      reading.textContent = `${record.temperature}℃`;
+      summary.append(reading);
     }
+    card.append(summary);
     if (record.memo) {
       const note = document.createElement('span');
       note.className = 'memo';

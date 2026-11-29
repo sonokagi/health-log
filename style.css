@@ -74,13 +74,22 @@ button:disabled { opacity: .55; cursor: default; }
 .record-card {
   display: block;
   width: 100%;
+  padding: .65rem .85rem;
   color: inherit;
   font-weight: normal;
   text-align: start;
 }
-.record-card span { display: block; }
+.record-summary { display: flex; flex-wrap: wrap; gap: 0 .75rem; align-items: baseline; }
 time { color: #39564c; font-variant-numeric: tabular-nums; }
-.reading { font-size: 1.4rem; font-weight: 650; }
-.memo { margin-top: .35rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reading { font-weight: 650; }
+.memo {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: .2rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 #error:not(:empty) { margin-top: .6rem; }
 #error { color: #941e2a; }
