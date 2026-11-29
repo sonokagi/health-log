@@ -6,6 +6,7 @@ const form = document.querySelector('#record-form');
 const recordedAt = document.querySelector('#recorded-at');
 const temperature = document.querySelector('#temperature');
 const memo = document.querySelector('#memo');
+const memoWords = document.querySelector('#memo-words');
 const save = document.querySelector('#save');
 const deleteActions = document.querySelector('#delete-actions');
 const deleteButton = document.querySelector('#delete');
@@ -128,6 +129,12 @@ deleteButton.addEventListener('click', () => {
   if (!window.confirm('この記録を削除しますか？')) return;
   if (!persist(records.filter((entry) => entry.id !== editingId))) return;
   closeEditor();
+});
+
+memoWords?.addEventListener('click', (event) => {
+  if (event.target.matches('button')) {
+    memo.value += event.target.textContent;
+  }
 });
 
 form.addEventListener('submit', (event) => {

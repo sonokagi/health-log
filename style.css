@@ -63,6 +63,13 @@ button {
   cursor: pointer;
 }
 form button[type="submit"] { flex: 1; }
+#memo-words { margin-bottom: .9rem; }
+#memo-words button {
+  min-width: 44px;
+  padding-inline: .75rem;
+  color: var(--accent);
+  background: #e9f5f0;
+}
 button:disabled { opacity: .55; cursor: default; }
 .danger { width: 100%; color: #941e2a; background: #fceff0; }
 #delete-actions { border-top: 1px solid #d4e3dd; margin-top: 1.25rem; padding-top: .75rem; }
