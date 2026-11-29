@@ -141,7 +141,6 @@ form.addEventListener('submit', (event) => {
     ? records.map((entry) => entry.id === editingId ? record : entry)
     : [...records, record];
   if (!persist(nextRecords)) return;
-  status.textContent = editingId ? '変更を保存しました。' : '記録を保存しました。';
   closeEditor();
 });
 
