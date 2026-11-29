@@ -9,7 +9,6 @@ const memo = document.querySelector('#memo');
 const save = document.querySelector('#save');
 const deleteActions = document.querySelector('#delete-actions');
 const deleteButton = document.querySelector('#delete');
-const status = document.querySelector('#status');
 const error = document.querySelector('#error');
 const empty = document.querySelector('#empty');
 const list = document.querySelector('#records');
@@ -39,7 +38,6 @@ function openEditor() {
   editor.hidden = false;
   add.textContent = 'キャンセル';
   add.setAttribute('aria-expanded', 'true');
-  status.textContent = '';
   error.textContent = '';
   content.scrollTop = 0;
   editor.focus({ preventScroll: true });
@@ -65,7 +63,6 @@ function persist(nextRecords) {
   try {
     localStorage.setItem(storageKey, JSON.stringify(nextRecords));
   } catch {
-    status.textContent = '';
     error.textContent = '変更を保存できませんでした。ブラウザーの保存設定や空き容量を確認してください。';
     return false;
   }
@@ -124,7 +121,6 @@ deleteButton.addEventListener('click', () => {
   if (editingId === null) return;
   if (!window.confirm('この記録を削除しますか？')) return;
   if (!persist(records.filter((entry) => entry.id !== editingId))) return;
-  status.textContent = '記録を削除しました。';
   closeEditor();
 });
 
