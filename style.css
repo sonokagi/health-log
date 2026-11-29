@@ -64,12 +64,45 @@ button {
 }
 form button[type="submit"] { flex: 1; }
 #memo-words { margin-bottom: .9rem; }
+.memo-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+  margin-bottom: .5rem;
+}
+.memo-field { position: relative; margin-bottom: .9rem; }
+.memo-field textarea, #memo-position {
+  margin: 0;
+  padding: .55rem .65rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#memo-position {
+  position: absolute;
+  inset: 1px;
+  border-radius: calc(.55rem - 1px);
+  background: white;
+  overflow: hidden;
+  pointer-events: none;
+}
+#memo-position .caret {
+  position: relative;
+}
+#memo-position .caret::after {
+  content: '';
+  position: absolute;
+  inset-block-start: .1em;
+  inset-inline-start: 0;
+  height: 1em;
+  border-inline-start: 2px solid var(--accent);
+}
 #memo-words button {
   min-width: 44px;
   padding-inline: .75rem;
   color: var(--accent);
   background: #e9f5f0;
 }
+#memo-words .memo-controls button { min-width: 0; }
 button:disabled { opacity: .55; cursor: default; }
 .danger { width: 100%; color: #941e2a; background: #fceff0; }
 #delete-actions { border-top: 1px solid #d4e3dd; margin-top: 1.25rem; padding-top: .75rem; }

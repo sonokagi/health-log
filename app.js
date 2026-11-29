@@ -7,6 +7,8 @@ const recordedAt = document.querySelector('#recorded-at');
 const temperature = document.querySelector('#temperature');
 const memo = document.querySelector('#memo');
 const memoWords = document.querySelector('#memo-words');
+const memoPosition = document.querySelector('#memo-position');
+const graphemes = new Intl.Segmenter('ja', { granularity: 'grapheme' });
 const save = document.querySelector('#save');
 const deleteActions = document.querySelector('#delete-actions');
 const deleteButton = document.querySelector('#delete');
@@ -28,6 +30,7 @@ function nowForInput() {
 function resetForm() {
   editingId = null;
   form.reset();
+  if (memoPosition) memoPosition.hidden = true;
   recordedAt.value = nowForInput();
   editor.setAttribute('aria-label', '体調を記録');
   save.textContent = '保存';
@@ -118,6 +121,7 @@ function editRecord(record) {
   recordedAt.value = record.recordedAt;
   temperature.value = record.temperature;
   memo.value = record.memo;
+  memo.setSelectionRange(memo.value.length, memo.value.length);
   editor.setAttribute('aria-label', '記録を編集');
   save.textContent = '変更を保存';
   deleteActions.hidden = false;
@@ -131,9 +135,50 @@ deleteButton.addEventListener('click', () => {
   closeEditor();
 });
 
+memo.addEventListener('focus', () => {
+  if (memoPosition) memoPosition.hidden = true;
+});
+
 memoWords?.addEventListener('click', (event) => {
-  if (event.target.matches('button')) {
-    memo.value += event.target.textContent;
+  const button = event.target.closest('button');
+  if (!button) return;
+
+  const start = memo.selectionStart;
+  const end = memo.selectionEnd;
+  const segments = graphemes.segment(memo.value);
+  const previous = start > 0 ? segments.containing(start - 1).index : 0;
+  const nextSegment = segments.containing(end);
+  const next = nextSegment ? nextSegment.index + nextSegment.segment.length : end;
+
+  switch (button.dataset.action) {
+    case 'left':
+      memo.setSelectionRange(previous, previous);
+      break;
+    case 'right':
+      memo.setSelectionRange(next, next);
+      break;
+    case 'delete':
+      memo.setRangeText('', previous, start, 'end');
+      break;
+    default:
+      memo.setRangeText(button.textContent, start, end, 'end');
+  }
+
+  if (memoPosition) {
+    const position = memo.selectionStart;
+    const caret = document.createElement('span');
+    caret.className = 'caret';
+    memoPosition.replaceChildren(
+      memo.value.slice(0, position),
+      caret,
+      memo.value.slice(position),
+    );
+    memoPosition.hidden = false;
+    const frame = memoPosition.getBoundingClientRect();
+    const marker = caret.getBoundingClientRect();
+    if (marker.top < frame.top) memoPosition.scrollTop += marker.top - frame.top;
+    if (marker.bottom > frame.bottom) memoPosition.scrollTop += marker.bottom - frame.bottom;
+    memo.scrollTop = memoPosition.scrollTop;
   }
 });
 

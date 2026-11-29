@@ -7,8 +7,8 @@
   <title>体調ログ</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=4">
-  <script src="./app.js?v=4" defer></script>
+  <link rel="stylesheet" href="./style.css?v=5">
+  <script src="./app.js?v=5" defer></script>
 </head>
 <body>
   <header>
@@ -26,17 +26,27 @@
           <label for="temperature">体温（℃）</label>
           <input id="temperature" type="number" inputmode="decimal" step="any" placeholder="36.5">
           <label for="memo">メモ</label>
-          <textarea id="memo" rows="4" placeholder="今日の体調や気になったこと"></textarea>
-          <div class="actions" id="memo-words" role="group" aria-label="メモに追加">
-            <button type="button">、</button>
-            <button type="button">少し</button>
-            <button type="button">かなり</button>
-            <button type="button">せき</button>
-            <button type="button">鼻水</button>
-            <button type="button">頭痛</button>
-            <button type="button">のどの痛み</button>
-            <button type="button">だるさ</button>
-            <button type="button">動悸</button>
+          <div class="memo-field">
+            <textarea id="memo" rows="4" placeholder="今日の体調や気になったこと"></textarea>
+            <div id="memo-position" aria-hidden="true" hidden></div>
+          </div>
+          <div id="memo-words" role="group" aria-label="メモの入力補助">
+            <div class="memo-controls">
+              <button type="button" data-action="left" aria-label="カーソルを左に移動">←</button>
+              <button type="button" data-action="right" aria-label="カーソルを右に移動">→</button>
+              <button type="button">、</button>
+              <button type="button" data-action="delete" aria-label="直前の1文字を削除">⌫</button>
+            </div>
+            <div class="actions">
+              <button type="button">少し</button>
+              <button type="button">かなり</button>
+              <button type="button">せき</button>
+              <button type="button">鼻水</button>
+              <button type="button">頭痛</button>
+              <button type="button">のどの痛み</button>
+              <button type="button">だるさ</button>
+              <button type="button">動悸</button>
+            </div>
           </div>
           <div class="actions">
             <button id="save" type="submit">保存</button>
