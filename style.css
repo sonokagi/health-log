@@ -20,7 +20,8 @@ body {
 header {
   background: var(--accent);
   color: white;
-  padding-block: .8rem;
+  margin-block-start: 1.075rem;
+  padding-block: .4rem .125rem;
   touch-action: manipulation;
 }
 main {
@@ -65,7 +66,14 @@ textarea { resize: vertical; }
 
 .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
-#add { flex-shrink: 0; min-inline-size: 8em; color: var(--accent); background: white; }
+#add {
+  flex-shrink: 0;
+  min-inline-size: 8em;
+  padding-block: .2rem;
+  border-block-width: .3rem;
+  color: var(--accent);
+  background: white padding-box;
+}
 button {
   min-height: 44px;
   padding: .45rem 1rem;
