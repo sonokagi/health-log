@@ -17,7 +17,12 @@ body {
   margin: 0;
 }
 .container { width: min(100% - 2rem, 36rem); margin-inline: auto; }
-header { background: var(--accent); color: white; padding-block: .8rem; }
+header {
+  background: var(--accent);
+  color: white;
+  padding-block: .8rem;
+  touch-action: manipulation;
+}
 main {
   overflow-y: auto;
   padding-block: 1.25rem max(2rem, env(safe-area-inset-bottom));
