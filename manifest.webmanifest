@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "体調ログ",
-  "short_name": "体調ログ",
+  "name": "体調メモ",
+  "short_name": "体調メモ",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
