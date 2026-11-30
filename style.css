@@ -97,6 +97,7 @@ form button[type="submit"] { flex: 1; }
   border-inline-start: 2px solid var(--accent);
 }
 #memo-words button {
+  touch-action: manipulation;
   min-width: 44px;
   padding-inline: .75rem;
   color: var(--accent);
