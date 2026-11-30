@@ -7,7 +7,7 @@
   <title>体調ログ</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=7">
+  <link rel="stylesheet" href="./style.css?v=8">
   <script src="./app.js?v=5" defer></script>
 </head>
 <body>
@@ -21,10 +21,12 @@
     <div class="container">
       <section id="editor" class="panel" aria-label="体調を記録" tabindex="-1" hidden>
         <form id="record-form">
-          <label for="recorded-at">日時</label>
-          <input id="recorded-at" type="datetime-local" required>
-          <label for="temperature">体温（℃）</label>
-          <input id="temperature" type="number" inputmode="decimal" step="any" placeholder="36.5">
+          <div class="record-fields">
+            <label for="recorded-at">日時</label>
+            <input id="recorded-at" type="datetime-local" required>
+            <label for="temperature">体温（℃）</label>
+            <input id="temperature" type="number" inputmode="decimal" step="any" placeholder="36.5">
+          </div>
           <label for="memo">メモ</label>
           <div class="memo-field">
             <textarea id="memo" rows="4" placeholder="今日の体調や気になったこと"></textarea>
