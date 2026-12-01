@@ -1,5 +1,15 @@
 const storageKey = 'health-log.records';
+const candidateKey = 'health-log.memo-candidates';
+const defaultCandidates = ['少し', 'かなり', 'せき', '鼻水', '頭痛', 'のどの痛み', 'だるさ', '動悸'];
 const add = document.querySelector('#add');
+const back = document.querySelector('#back');
+const openSettings = document.querySelector('#open-settings');
+const screenTitle = document.querySelector('#screen-title');
+const settings = document.querySelector('#settings');
+const candidateForm = document.querySelector('#candidate-form');
+const newCandidate = document.querySelector('#new-candidate');
+const candidateList = document.querySelector('#candidate-list');
+const candidateError = document.querySelector('#candidate-error');
 const content = document.querySelector('main');
 const editor = document.querySelector('#editor');
 const form = document.querySelector('#record-form');
@@ -7,6 +17,7 @@ const recordedAt = document.querySelector('#recorded-at');
 const temperature = document.querySelector('#temperature');
 const memo = document.querySelector('#memo');
 const memoWords = document.querySelector('#memo-words');
+const memoCandidates = document.querySelector('#memo-candidates');
 const memoPosition = document.querySelector('#memo-position');
 const graphemes = new Intl.Segmenter('ja', { granularity: 'grapheme' });
 const save = document.querySelector('#save');
@@ -20,6 +31,7 @@ const history = document.querySelector('#history');
 let records = [];
 let editingId = null;
 let storageReady = false;
+let candidates = defaultCandidates;
 
 function nowForInput() {
   const now = new Date();
@@ -37,24 +49,84 @@ function resetForm() {
   deleteActions.hidden = true;
 }
 
-function openEditor() {
-  history.hidden = true;
-  editor.hidden = false;
-  add.textContent = 'キャンセル';
-  add.setAttribute('aria-expanded', 'true');
-  error.textContent = '';
+function showScreen(screen, title, focusTarget) {
+  const showingHistory = screen === history;
+  history.hidden = !showingHistory;
+  editor.hidden = screen !== editor;
+  settings.hidden = screen !== settings;
+  add.hidden = !showingHistory;
+  openSettings.hidden = !showingHistory;
+  back.hidden = showingHistory;
+  screenTitle.textContent = title;
   content.scrollTop = 0;
-  editor.focus({ preventScroll: true });
+  focusTarget.focus({ preventScroll: true });
+}
+
+function openEditor() {
+  error.textContent = '';
+  showScreen(editor, '体調入力', editor);
 }
 
 function closeEditor() {
-  editor.hidden = true;
-  history.hidden = false;
-  add.textContent = '追加';
-  add.setAttribute('aria-expanded', 'false');
   resetForm();
-  content.scrollTop = 0;
-  add.focus({ preventScroll: true });
+  showScreen(history, '体調メモ', add);
+}
+
+function candidateButton(label, type = 'button') {
+  const button = document.createElement('button');
+  button.type = type;
+  button.textContent = label;
+  return button;
+}
+
+function renderCandidates() {
+  memoCandidates.replaceChildren(...candidates.map((word) => candidateButton(word)));
+  candidateList.replaceChildren();
+  candidates.forEach((word, index) => {
+    const item = document.createElement('li');
+    const row = document.createElement('form');
+    row.className = 'candidate-row';
+    const field = document.createElement('input');
+    field.type = 'text';
+    field.value = word;
+    field.setAttribute('aria-label', `候補 ${index + 1}`);
+    const update = candidateButton('変更', 'submit');
+    const remove = candidateButton('削除');
+    remove.className = 'danger';
+    row.addEventListener('submit', (event) => {
+      event.preventDefault();
+      saveCandidate(field.value, index);
+    });
+    remove.addEventListener('click', () => {
+      persistCandidates(candidates.filter((_, position) => position !== index));
+    });
+    row.append(field, update, remove);
+    item.append(row);
+    candidateList.append(item);
+  });
+}
+
+function persistCandidates(nextCandidates) {
+  try {
+    localStorage.setItem(candidateKey, JSON.stringify(nextCandidates));
+    candidates = nextCandidates;
+    candidateError.textContent = '';
+  } catch {
+    candidateError.textContent = '候補を保存できませんでした。最後に保存した候補を表示しています。';
+  }
+  candidateForm.reset();
+  renderCandidates();
+}
+
+function saveCandidate(value, index = candidates.length) {
+  const word = value.trim();
+  if (!word || candidates.some((candidate, position) => position !== index && candidate === word)) {
+    candidateError.textContent = word ? '同じ候補が登録されています。' : '候補を入力してください。';
+    return;
+  }
+  const nextCandidates = [...candidates];
+  nextCandidates[index] = word;
+  persistCandidates(nextCandidates);
 }
 
 function readRecords() {
@@ -199,14 +271,42 @@ form.addEventListener('submit', (event) => {
 });
 
 add.addEventListener('click', () => {
-  if (!editor.hidden) {
-    error.textContent = '';
-    closeEditor();
-    return;
-  }
   resetForm();
   openEditor();
 });
+
+openSettings.addEventListener('click', () => {
+  renderCandidates();
+  showScreen(settings, '入力候補', settings);
+});
+
+back.addEventListener('click', () => {
+  if (!settings.hidden) {
+    candidateForm.reset();
+    candidateError.textContent = '';
+    showScreen(history, '体調メモ', openSettings);
+  } else {
+    error.textContent = '';
+    closeEditor();
+  }
+});
+
+candidateForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  saveCandidate(newCandidate.value);
+});
+
+try {
+  const stored = localStorage.getItem(candidateKey);
+  if (stored !== null) {
+    const saved = JSON.parse(stored);
+    if (!Array.isArray(saved) || saved.some((word) => typeof word !== 'string')) throw new Error('Invalid candidates');
+    candidates = saved;
+  }
+} catch {
+  candidateError.textContent = '端末の候補を読み込めませんでした。';
+}
+renderCandidates();
 
 resetForm();
 try {

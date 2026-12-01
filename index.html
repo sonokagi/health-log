@@ -7,14 +7,16 @@
   <title>体調メモ</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=9">
-  <script src="./app.js?v=5" defer></script>
+  <link rel="stylesheet" href="./style.css?v=10">
+  <script src="./app.js?v=6" defer></script>
 </head>
 <body>
   <header>
     <div class="container toolbar">
-      <h1>体調メモ</h1>
-      <button id="add" type="button" aria-controls="editor" aria-expanded="false">追加</button>
+      <button id="open-settings" type="button" aria-controls="settings">設定</button>
+      <h1 id="screen-title">体調メモ</h1>
+      <button id="add" type="button" aria-controls="editor">追加</button>
+      <button id="back" type="button" hidden>戻る</button>
     </div>
   </header>
   <main>
@@ -39,16 +41,7 @@
               <button type="button">、</button>
               <button type="button" data-action="delete" aria-label="直前の1文字を削除">⌫</button>
             </div>
-            <div class="actions">
-              <button type="button">少し</button>
-              <button type="button">かなり</button>
-              <button type="button">せき</button>
-              <button type="button">鼻水</button>
-              <button type="button">頭痛</button>
-              <button type="button">のどの痛み</button>
-              <button type="button">だるさ</button>
-              <button type="button">動悸</button>
-            </div>
+            <div class="actions" id="memo-candidates"></div>
           </div>
           <div class="actions">
             <button id="save" type="submit">保存</button>
@@ -57,6 +50,17 @@
             <button id="delete" type="button" class="danger">記録を削除</button>
           </div>
         </form>
+      </section>
+      <section id="settings" class="panel" aria-labelledby="screen-title" tabindex="-1" hidden>
+        <form id="candidate-form">
+          <label for="new-candidate">新しい候補</label>
+          <div class="candidate-row">
+            <input id="new-candidate" type="text" required>
+            <button type="submit">追加</button>
+          </div>
+        </form>
+        <p id="candidate-error" role="alert"></p>
+        <ul id="candidate-list" aria-label="登録済みの候補"></ul>
       </section>
       <p id="error" role="alert"></p>
       <section id="history" aria-label="これまでの記録">
